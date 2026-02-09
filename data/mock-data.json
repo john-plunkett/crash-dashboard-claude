@@ -1,0 +1,98 @@
+{
+  "indicators": {
+    "vix": {
+      "value": 22.5,
+      "updated": "2024-01-15T16:00:00Z",
+      "source": "CBOE"
+    },
+    "cape": {
+      "value": 32.8,
+      "updated": "2024-01-15T00:00:00Z",
+      "source": "Shiller Data"
+    },
+    "yieldCurve": {
+      "value": -15,
+      "updated": "2024-01-15T16:00:00Z",
+      "source": "US Treasury",
+      "details": {
+        "twoYear": 4.35,
+        "tenYear": 4.20
+      }
+    },
+    "sp500MA": {
+      "value": 3.2,
+      "updated": "2024-01-15T16:00:00Z",
+      "source": "Calculated",
+      "details": {
+        "sp500Price": 4850,
+        "ma200": 4700
+      }
+    },
+    "putCallRatio": {
+      "value": 0.72,
+      "updated": "2024-01-15T16:00:00Z",
+      "source": "CBOE"
+    },
+    "marketBreadth": {
+      "value": 58,
+      "updated": "2024-01-15T16:00:00Z",
+      "source": "Calculated",
+      "details": {
+        "stocksAboveMA": 290,
+        "totalStocks": 500
+      }
+    },
+    "btcDrawdown": {
+      "value": 18,
+      "updated": "2024-01-15T16:00:00Z",
+      "source": "CoinGecko",
+      "details": {
+        "currentPrice": 42500,
+        "allTimeHigh": 69000
+      }
+    }
+  },
+  "metadata": {
+    "lastFullUpdate": "2024-01-15T16:00:00Z",
+    "dataQuality": "mock",
+    "version": "1.0.0"
+  },
+  "scenarios": {
+    "calm_market": {
+      "vix": 12,
+      "cape": 22,
+      "yieldCurve": 150,
+      "sp500MA": 8,
+      "putCallRatio": 0.85,
+      "marketBreadth": 75,
+      "btcDrawdown": 5
+    },
+    "elevated_risk": {
+      "vix": 28,
+      "cape": 35,
+      "yieldCurve": -25,
+      "sp500MA": -2,
+      "putCallRatio": 0.55,
+      "marketBreadth": 42,
+      "btcDrawdown": 35
+    },
+    "high_risk": {
+      "vix": 38,
+      "cape": 38,
+      "yieldCurve": -50,
+      "sp500MA": -8,
+      "putCallRatio": 0.45,
+      "marketBreadth": 28,
+      "btcDrawdown": 55
+    },
+    "extreme_risk": {
+      "vix": 55,
+      "cape": 40,
+      "yieldCurve": -75,
+      "sp500MA": -15,
+      "putCallRatio": 0.35,
+      "marketBreadth": 15,
+      "btcDrawdown": 70
+    }
+  }
+}

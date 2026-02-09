@@ -1,0 +1,591 @@
+/* ===================================
+   CSS Custom Properties (Variables)
+   =================================== */
+:root {
+    /* Colors - Dark Theme */
+    --bg-primary: #0f1419;
+    --bg-secondary: #1a1f26;
+    --bg-tertiary: #242b33;
+    --bg-card: #1a1f26;
+    --bg-card-hover: #242b33;
+
+    /* Text Colors */
+    --text-primary: #f7f9fa;
+    --text-secondary: #8b98a5;
+    --text-muted: #6e7681;
+
+    /* Risk Colors */
+    --risk-low: #10b981;
+    --risk-moderate: #f59e0b;
+    --risk-high: #f97316;
+    --risk-extreme: #ef4444;
+
+    /* Accent */
+    --accent-blue: #3b82f6;
+    --accent-purple: #8b5cf6;
+    --gradient-accent: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+
+    /* Gauge Colors */
+    --gauge-gradient: conic-gradient(
+        from 180deg,
+        var(--risk-low) 0deg,
+        var(--risk-low) 45deg,
+        var(--risk-moderate) 90deg,
+        var(--risk-high) 135deg,
+        var(--risk-extreme) 180deg
+    );
+
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+
+    /* Border Radius */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+    --shadow-glow-green: 0 0 30px rgba(16, 185, 129, 0.3);
+    --shadow-glow-yellow: 0 0 30px rgba(245, 158, 11, 0.3);
+    --shadow-glow-orange: 0 0 30px rgba(249, 115, 22, 0.3);
+    --shadow-glow-red: 0 0 30px rgba(239, 68, 68, 0.3);
+
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-normal: 300ms ease;
+    --transition-slow: 500ms ease;
+
+    /* Typography */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ===================================
+   Reset & Base Styles
+   =================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ===================================
+   Dashboard Container
+   =================================== */
+.dashboard {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-lg);
+}
+
+/* ===================================
+   Header
+   =================================== */
+.header {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+    padding: var(--spacing-xl) 0;
+}
+
+.header__title {
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 800;
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--spacing-sm);
+}
+
+.header__subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    max-width: 500px;
+    margin: 0 auto var(--spacing-md);
+}
+
+.header__updated {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+.pulse {
+    width: 8px;
+    height: 8px;
+    background-color: var(--risk-low);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+/* ===================================
+   Section Titles
+   =================================== */
+.section-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-lg);
+    padding-left: var(--spacing-sm);
+    border-left: 3px solid var(--accent-blue);
+}
+
+/* ===================================
+   Risk Gauge Section
+   =================================== */
+.risk-gauge-section {
+    margin-bottom: var(--spacing-2xl);
+}
+
+.risk-gauge {
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-2xl);
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    transition: box-shadow var(--transition-normal);
+}
+
+.risk-gauge.risk-low { box-shadow: var(--shadow-glow-green); }
+.risk-gauge.risk-moderate { box-shadow: var(--shadow-glow-yellow); }
+.risk-gauge.risk-high { box-shadow: var(--shadow-glow-orange); }
+.risk-gauge.risk-extreme { box-shadow: var(--shadow-glow-red); }
+
+.gauge-container {
+    max-width: 300px;
+    margin: 0 auto var(--spacing-lg);
+    position: relative;
+}
+
+.gauge-svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.gauge-bg {
+    fill: none;
+    stroke: var(--bg-tertiary);
+    stroke-width: 16;
+    stroke-linecap: round;
+}
+
+.gauge-fill {
+    fill: none;
+    stroke: url(#gaugeGradient);
+    stroke-width: 16;
+    stroke-linecap: round;
+    stroke-dasharray: 251.2;
+    stroke-dashoffset: 251.2;
+    transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gauge-ticks line {
+    stroke: var(--text-muted);
+    stroke-width: 2;
+}
+
+.gauge-needle {
+    transform-origin: 100px 100px;
+    transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.needle-base {
+    fill: var(--text-primary);
+}
+
+.needle-line {
+    stroke: var(--text-primary);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.gauge-labels {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 var(--spacing-sm);
+    margin-top: -10px;
+}
+
+.gauge-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.risk-score {
+    margin-bottom: var(--spacing-md);
+}
+
+.risk-score__value {
+    display: block;
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+    transition: color var(--transition-normal);
+}
+
+.risk-score__value.risk-low { color: var(--risk-low); }
+.risk-score__value.risk-moderate { color: var(--risk-moderate); }
+.risk-score__value.risk-high { color: var(--risk-high); }
+.risk-score__value.risk-extreme { color: var(--risk-extreme); }
+
+.risk-score__label {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: var(--spacing-sm);
+    transition: color var(--transition-normal);
+}
+
+.risk-score__label.risk-low { color: var(--risk-low); }
+.risk-score__label.risk-moderate { color: var(--risk-moderate); }
+.risk-score__label.risk-high { color: var(--risk-high); }
+.risk-score__label.risk-extreme { color: var(--risk-extreme); }
+
+.risk-description {
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1rem;
+}
+
+/* ===================================
+   Indicator Cards Grid
+   =================================== */
+.indicators-section {
+    margin-bottom: var(--spacing-2xl);
+}
+
+.indicators-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.indicator-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-md);
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+    border-left: 4px solid var(--text-muted);
+}
+
+.indicator-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.indicator-card.status-low { border-left-color: var(--risk-low); }
+.indicator-card.status-moderate { border-left-color: var(--risk-moderate); }
+.indicator-card.status-high { border-left-color: var(--risk-high); }
+.indicator-card.status-extreme { border-left-color: var(--risk-extreme); }
+
+.indicator-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--spacing-md);
+}
+
+.indicator-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.indicator-status {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    text-transform: uppercase;
+}
+
+.indicator-status.status-low { background: rgba(16, 185, 129, 0.2); color: var(--risk-low); }
+.indicator-status.status-moderate { background: rgba(245, 158, 11, 0.2); color: var(--risk-moderate); }
+.indicator-status.status-high { background: rgba(249, 115, 22, 0.2); color: var(--risk-high); }
+.indicator-status.status-extreme { background: rgba(239, 68, 68, 0.2); color: var(--risk-extreme); }
+
+.indicator-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+    margin-bottom: var(--spacing-sm);
+}
+
+.indicator-value .unit {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-left: var(--spacing-xs);
+}
+
+.indicator-explanation {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-md);
+    line-height: 1.5;
+}
+
+.indicator-context {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--bg-tertiary);
+    font-style: italic;
+}
+
+.indicator-context strong {
+    color: var(--text-secondary);
+    font-style: normal;
+}
+
+/* Data Source Indicators */
+.indicator-source {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    font-size: 0.75rem;
+}
+
+.source-badge {
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+}
+
+.source-live .source-badge {
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--risk-low);
+}
+
+.source-estimated .source-badge {
+    background: rgba(139, 92, 246, 0.2);
+    color: var(--accent-purple);
+}
+
+.source-name {
+    color: var(--text-muted);
+}
+
+/* ===================================
+   Historical Context Section
+   =================================== */
+.history-section {
+    margin-bottom: var(--spacing-2xl);
+}
+
+.history-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+}
+
+.history-card__title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-lg);
+}
+
+.history-content {
+    display: grid;
+    gap: var(--spacing-md);
+}
+
+.history-item {
+    display: flex;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+}
+
+.history-year {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+    min-width: 60px;
+}
+
+.history-details h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.history-details p {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.history-decline {
+    color: var(--risk-extreme) !important;
+    font-weight: 600;
+}
+
+/* ===================================
+   Guidance Section
+   =================================== */
+.guidance-section {
+    margin-bottom: var(--spacing-2xl);
+}
+
+.guidance-card {
+    display: flex;
+    gap: var(--spacing-lg);
+    align-items: flex-start;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+}
+
+.guidance-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.guidance-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.guidance-text {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ===================================
+   Footer
+   =================================== */
+.footer {
+    text-align: center;
+    padding: var(--spacing-xl) 0;
+    border-top: 1px solid var(--bg-tertiary);
+}
+
+.disclaimer {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    max-width: 700px;
+    margin: 0 auto var(--spacing-md);
+    line-height: 1.6;
+}
+
+.disclaimer strong {
+    color: var(--text-secondary);
+}
+
+.footer__credit {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* ===================================
+   Responsive Design
+   =================================== */
+@media (max-width: 768px) {
+    .dashboard {
+        padding: var(--spacing-md);
+    }
+
+    .risk-gauge {
+        padding: var(--spacing-xl) var(--spacing-lg);
+    }
+
+    .risk-score__value {
+        font-size: 3rem;
+    }
+
+    .indicators-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .indicator-value {
+        font-size: 2rem;
+    }
+
+    .guidance-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .history-item {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .header__title {
+        font-size: 1.5rem;
+    }
+
+    .gauge-container {
+        max-width: 250px;
+    }
+
+    .risk-score__value {
+        font-size: 2.5rem;
+    }
+}
+
+/* ===================================
+   Loading State
+   =================================== */
+.loading {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.skeleton {
+    background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--bg-secondary) 50%, var(--bg-tertiary) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: var(--radius-sm);
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Crash Risk Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="header__title">Market Crash Risk Dashboard</h1>
+            <p class="header__subtitle">A simplified view of market risk indicators for everyday investors</p>
+            <div class="header__updated">
+                <span class="pulse"></span>
+                Last updated: <span id="lastUpdated">--</span>
+            </div>
+        </header>
+
+        <!-- Central Risk Gauge -->
+        <section class="risk-gauge-section">
+            <div class="risk-gauge">
+                <div class="gauge-container">
+                    <svg class="gauge-svg" viewBox="0 0 200 120">
+                        <!-- Background arc -->
+                        <path class="gauge-bg" d="M 20 100 A 80 80 0 0 1 180 100" />
+                        <!-- Colored arc (will be animated) -->
+                        <path class="gauge-fill" id="gaugeFill" d="M 20 100 A 80 80 0 0 1 180 100" />
+                        <!-- Tick marks -->
+                        <g class="gauge-ticks">
+                            <line x1="20" y1="100" x2="30" y2="100" />
+                            <line x1="35" y1="55" x2="43" y2="60" />
+                            <line x1="100" y1="20" x2="100" y2="30" />
+                            <line x1="165" y1="55" x2="157" y2="60" />
+                            <line x1="180" y1="100" x2="170" y2="100" />
+                        </g>
+                        <!-- Needle -->
+                        <g class="gauge-needle" id="gaugeNeedle">
+                            <circle cx="100" cy="100" r="8" class="needle-base" />
+                            <line x1="100" y1="100" x2="100" y2="35" class="needle-line" />
+                        </g>
+                    </svg>
+                    <div class="gauge-labels">
+                        <span class="gauge-label gauge-label--low">Low</span>
+                        <span class="gauge-label gauge-label--high">Extreme</span>
+                    </div>
+                </div>
+                <div class="risk-score">
+                    <span class="risk-score__value" id="riskScore">--</span>
+                    <span class="risk-score__label" id="riskLabel">Loading...</span>
+                </div>
+                <p class="risk-description" id="riskDescription">
+                    Calculating overall market risk based on multiple indicators...
+                </p>
+            </div>
+        </section>
+
+        <!-- Indicator Cards -->
+        <section class="indicators-section">
+            <h2 class="section-title">Key Risk Indicators</h2>
+            <div class="indicators-grid" id="indicatorsGrid">
+                <!-- Cards will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Historical Context -->
+        <section class="history-section">
+            <h2 class="section-title">Historical Context</h2>
+            <div class="history-card" id="historyCard">
+                <h3 class="history-card__title">What happened last time indicators looked like this?</h3>
+                <div class="history-content" id="historyContent">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Action Guidance -->
+        <section class="guidance-section">
+            <div class="guidance-card" id="guidanceCard">
+                <div class="guidance-icon">💡</div>
+                <div class="guidance-content">
+                    <h3 class="guidance-title">What This Means</h3>
+                    <p class="guidance-text" id="guidanceText">
+                        Loading guidance...
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p class="disclaimer">
+                <strong>Disclaimer:</strong> This dashboard is for educational purposes only and does not constitute financial advice.
+                Past performance and historical patterns do not guarantee future results. Always consult with a qualified
+                financial advisor before making investment decisions.
+            </p>
+            <p class="footer__credit">
+                Data: FRED API (VIX, Yield Curve, S&P 500) | CoinGecko (Bitcoin) | Manual estimates (CAPE, Put/Call, Breadth)
+            </p>
+        </footer>
+    </div>
+
+    <script src="js/indicators.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
