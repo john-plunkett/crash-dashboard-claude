@@ -44,7 +44,7 @@ const MarketIndicators = {
             },
             historicalContext: 'An inverted yield curve has preceded every US recession since 1970 with a 6-18 month lead time.',
             weight: 0.15,
-            inverted: true // Lower values = higher risk
+            invertedMax: true // Lower values = higher risk, uses max thresholds
         },
         sp500MA: {
             name: 'S&P 500 vs 200-Day MA',
@@ -65,14 +65,14 @@ const MarketIndicators = {
             unit: '',
             description: 'Ratio of put options to call options - measures investor hedging behavior',
             thresholds: {
-                extreme: { max: 0.5, label: 'Extreme', description: 'Extreme complacency - no hedging' },
-                high: { max: 0.7, label: 'High', description: 'Low hedging - bullish sentiment' },
-                moderate: { max: 1.0, label: 'Moderate', description: 'Balanced sentiment' },
-                low: { max: Infinity, label: 'Low', description: 'High fear - often a contrarian buy signal' }
+                extreme: { max: 0.55, label: 'Extreme', description: 'Extreme complacency - no one is hedging' },
+                high: { max: 0.70, label: 'High', description: 'Low hedging - overly bullish sentiment' },
+                moderate: { max: 0.85, label: 'Moderate', description: 'Slightly bullish sentiment' },
+                low: { max: Infinity, label: 'Low', description: 'Balanced to fearful - healthy hedging' }
             },
             historicalContext: 'Extremely low put/call ratios (below 0.6) often precede market tops due to complacency.',
             weight: 0.1,
-            inverted: true
+            invertedMax: true // Uses max thresholds but lower = higher risk
         },
         marketBreadth: {
             name: 'Market Breadth',
@@ -112,15 +112,18 @@ const MarketIndicators = {
 
         const thresholds = def.thresholds;
 
-        // Handle inverted indicators (where lower value = higher risk)
+        // Handle invertedMax indicators (lower value = higher risk, using max thresholds)
+        // Used for: yieldCurve, putCallRatio
+        if (def.invertedMax) {
+            if (value <= thresholds.extreme.max) return { level: 'extreme', ...thresholds.extreme };
+            if (value <= thresholds.high.max) return { level: 'high', ...thresholds.high };
+            if (value <= thresholds.moderate.max) return { level: 'moderate', ...thresholds.moderate };
+            return { level: 'low', ...thresholds.low };
+        }
+
+        // Handle inverted indicators (lower value = higher risk, using min thresholds)
+        // Used for: sp500MA, marketBreadth
         if (def.inverted) {
-            if (indicator === 'yieldCurve') {
-                if (value <= thresholds.extreme.max) return { level: 'extreme', ...thresholds.extreme };
-                if (value <= thresholds.high.max) return { level: 'high', ...thresholds.high };
-                if (value <= thresholds.moderate.max) return { level: 'moderate', ...thresholds.moderate };
-                return { level: 'low', ...thresholds.low };
-            }
-            // For other inverted indicators (using min thresholds)
             if (value >= thresholds.low.min) return { level: 'low', ...thresholds.low };
             if (value >= thresholds.moderate.min) return { level: 'moderate', ...thresholds.moderate };
             if (value >= thresholds.high.min) return { level: 'high', ...thresholds.high };
